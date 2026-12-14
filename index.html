@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Весёлая Толстушка — кондитерская с характером</title>
+    <link type="image/x-icon" href="img/logo.jpg" rel="shortcut icon">
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="app.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="img/logo.jpg" alt="Логотип">
+        </div>
+        <h1 class="site-title">Кондитерская «Весёлая Толстушка»</h1>
+        <nav aria-label="Основная навигация">
+            <ul>
+                <li><a href="#section1">О нас</a></li>
+                <li><a href="#section2">Меню</a></li>
+                <li><a href="#section3">Заказать</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="#" id="cart-btn" class="cart-link">🛒 Корзина (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="slider-container">
+        <div class="slider">
+            <img src="img/1.jpg" alt="Слайд 1" onclick="openFullscreenImage(this)">
+            <img src="img/2.jpg" alt="Слайд 2" onclick="openFullscreenImage(this)">
+            <img src="img/3.jpg" alt="Слайд 3" onclick="openFullscreenImage(this)">
+            <img src="img/4.jpg" alt="Слайд 4" onclick="openFullscreenImage(this)">
+        </div>
+        <button class="prev-button" aria-label="Назад">&lt;</button>
+        <button class="next-button" aria-label="Вперед">&gt;</button>
+    </div>
+
+    <section id="section1">
+        <div class="text_o_nas">
+            <h1>О нас:</h1>
+            <p>«Весёлая Толстушка» — это кондитерская, где торты не боятся быть большими. Мы не про диеты, не про
+                «маленький кусочек», не про «а можно мне без крема». Мы про щедрость, добрый юмор и честные десерты.</p>
+            <p>Наша главная Толстушка — это торт. Она весёлая снаружи и очень вкусная внутри. Она не считает калории,
+                потому что считает улыбки. А улыбок за 8 лет работы мы собрали больше, чем ярусов на свадебном торте.
+            </p>
+            <p>Мы печём для дней рождения, свадеб, корпоративов, «просто так» и для тех случаев, когда «потом похудею»
+                звучит особенно убедительно. Приходите — Толстушка вас накормит.</p>
+        </div>
+        <div class="elfsight-app-1c5c3d38-d531-4d2e-bfb6-2fa411e8f53e"></div>
+    </section>
+
+    <!-- КОЛЕСО ФОРТУНЫ -->
+    <section id="fortune-section" class="fortune-section">
+        <div class="fortune-box">
+            <h2>🎡 Крути колесо фортуны и получи приз!</h2>
+            <p>Испытай удачу — вдруг сегодня твой день!</p>
+
+            <div class="wheel-container">
+                <div class="wheel-pointer">▼</div>
+                <div id="fortune-wheel" class="fortune-wheel">
+                    <div class="wheel-label" style="--angle: 18deg;">💸<br>10%</div>
+                    <div class="wheel-label" style="--angle: 54deg;">🍮<br>Трайфл</div>
+                    <div class="wheel-label" style="--angle: 90deg;">🧁<br>Капкейк</div>
+                    <div class="wheel-label" style="--angle: 126deg;">💰<br>5%</div>
+                    <div class="wheel-label" style="--angle: 162deg;">🎂<br>Бенто</div>
+                    <div class="wheel-label" style="--angle: 198deg;">🎁<br>Сюрприз</div>
+                    <div class="wheel-label" style="--angle: 234deg;">🔥<br>50%</div>
+                    <div class="wheel-label" style="--angle: 270deg;">🍫<br>Шоколадный торт</div>
+                    <div class="wheel-label" style="--angle: 306deg;">🍯<br>Медовик</div>
+                    <div class="wheel-label" style="--angle: 342deg;">🌈<br>Меренговый рулет</div>
+                    <div class="wheel-center">🍰</div>
+                </div>
+            </div>
+
+            <button id="fortune-btn" onclick="spinFortuneWheel()">🎡 Крутить колесо фортуны</button>
+            <div id="fortune-result"></div>
+        </div>
+    </section>
+    <!-- КОНЕЦ КОЛЕСА -->
+
+    <section id="section2">
+        <h2 class="visually-hidden">Наши услуги</h2>
+        <div class="column-container">
+
+            <div class="column">
+                <h2>Праздничный торт</h2>
+                <img src="img/5.jpg" class="pic" alt="Праздничный" onclick="openFullscreenImage(this)">
+                <div class="filling-options-container">
+                    <p style="font-size:13px; font-weight:bold; margin-bottom:5px;">1. Выберите начинку:</p>
+                    <div class="filling-card" data-price="2300" data-name="Молочная девочка"
+                        onclick="selectFilling(this)">
+                        <div class="filling-title">1. Молочная девочка <span>2300 руб/кг</span></div>
+                        <div class="filling-desc">Коржи со сгущёнкой, нежный крем.</div>
+                    </div>
+                    <div class="filling-card" data-price="2500" data-name="Красный бархат"
+                        onclick="selectFilling(this)">
+                        <div class="filling-title">2. Красный бархат <span>2500 руб/кг</span></div>
+                        <div class="filling-desc">Бархатный красный бисквит и крем чиз.</div>
+                    </div>
+                    <div class="filling-card" data-price="2900" data-name="Натс" onclick="selectFilling(this)">
+                        <div class="filling-title">3. Натс <span>2900 руб/кг</span></div>
+                        <div class="filling-desc">Ванильно-ореховый бисквит, карамель, нуга с фундуком.</div>
+                    </div>
+                    <div class="filling-card" data-price="2600" data-name="Сникерс" onclick="selectFilling(this)">
+                        <div class="filling-title">4. Сникерс <span>2600 руб/кг</span></div>
+                        <div class="filling-desc">Шоколадный бисквит, солёная карамель, арахис.</div>
+                    </div>
+                    <div class="filling-card" data-price="2500" data-name="Бабл Гам" onclick="selectFilling(this)">
+                        <div class="filling-title">5. Бабл гам <span>2500 руб/кг</span></div>
+                        <div class="filling-desc">Клубничный бисквит, банановый мусс и крем чиз.</div>
+                    </div>
+                    <div class="filling-card" data-price="2800" data-name="Три шоколада" onclick="selectFilling(this)">
+                        <div class="filling-title">6. Три шоколада <span>2800 руб/кг</span></div>
+                        <div class="filling-desc">Мусс на тёмном, молочном и белом шоколаде.</div>
+                    </div>
+                    <div class="filling-card" data-price="2300" data-name="Лимонный" onclick="selectFilling(this)">
+                        <div class="filling-title">7. Лимонный <span>2300 руб/кг</span></div>
+                        <div class="filling-desc">Лимонные бисквиты, кисло-сладкий курд и крем чиз.</div>
+                    </div>
+                    <div class="filling-card" data-price="2400" data-name="Чёрный лес" onclick="selectFilling(this)">
+                        <div class="filling-title">8. Чёрный лес <span>2400 руб/кг</span></div>
+                        <div class="filling-desc">Шоколадный бисквит, вишнёвое конф и ганаш.</div>
+                    </div>
+                    <div class="filling-card" data-price="2200" data-name="Медовик" onclick="selectFilling(this)">
+                        <div class="filling-title">9. Медовик <span>2200 руб/кг</span></div>
+                        <div class="filling-desc">Медовые коржи и густой сметанный крем.</div>
+                    </div>
+                    <div class="filling-card" data-price="2700" data-name="Морковный с апельсином"
+                        onclick="selectFilling(this)">
+                        <div class="filling-title">10. Морковный с апельсином <span>2700 руб/кг</span></div>
+                        <div class="filling-desc">Морковный бисквит с орехом, апельсиновое конф и крем чиз.</div>
+                    </div>
+                </div>
+                <div class="product-controls" style="margin-top: 15px;">
+                    <label>2. Выберите вес:
+                        <select class="weight-select" id="custom-weight">
+                            <option value="1">1 кг</option>
+                            <option value="2">2 кг</option>
+                            <option value="3">3 кг</option>
+                            <option value="4">4 кг</option>
+                            <option value="5">5 кг</option>
+                        </select>
+                    </label>
+                    <button class="add-to-cart" onclick="addCustomCakeToCart(this)">В корзину</button>
+                </div>
+            </div>
+
+            <div class="column">
+                <h2>Свадебный торт</h2>
+                <img src="img/6.jpg" class="pic" alt="Свадебный" onclick="openFullscreenImage(this)">
+                <p class="desc">Многоярусный торт с бисквитом и живыми цветами.</p>
+                <div class="product-controls">
+                    <label>Начинка:
+                        <select class="filling-select">
+                            <option value="Ваниль">Классическая ваниль</option>
+                            <option value="Малина">Малина и белый шоколад</option>
+                            <option value="Красный бархат">Красный бархат</option>
+                            <option value="Молочная девочка">Молочная девочка</option>
+                            <option value="Лимонный">Лимонный курд</option>
+                            <option value="Шоколад">Три шоколада</option>
+                        </select>
+                    </label>
+                    <label>Вес:
+                        <select class="weight-select" data-price="2000">
+                            <option value="5">5 кг</option>
+                            <option value="10">10 кг</option>
+                            <option value="20">20 кг</option>
+                            <option value="30">30 кг</option>
+                        </select>
+                    </label>
+                    <button class="add-to-cart" onclick="addToCart('Свадебный торт', this)">В корзину</button>
+                </div>
+            </div>
+
+            <div class="column">
+                <h2>Детский торт</h2>
+                <img src="img/7.jpg" class="pic" alt="Детский" onclick="openFullscreenImage(this)">
+                <p class="desc">Яркий торт с любимыми героями.</p>
+                <div class="product-controls">
+                    <label>Начинка:
+                        <select class="filling-select">
+                            <option value="Сгущенка">Сгущенка и банан</option>
+                            <option value="Клубника">Клубника и сливки</option>
+                            <option value="Молочная девочка">Молочная девочка</option>
+                            <option value="Красный бархат">Красный бархат</option>
+                            <option value="Шоколад">Шоколад и банан</option>
+                        </select>
+                    </label>
+                    <label>Вес:
+                        <select class="weight-select" data-price="1200">
+                            <option value="1">1 кг</option>
+                            <option value="2">2 кг</option>
+                            <option value="3">3 кг</option>
+                            <option value="4">4 кг</option>
+                            <option value="5">5 кг</option>
+                        </select>
+                    </label>
+                    <button class="add-to-cart" onclick="addToCart('Детский торт', this)">В корзину</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="column-container">
+
+            <div class="column">
+                <h2>Бенто-торт</h2>
+                <img src="img/8.jpg" class="pic" alt="Бенто" onclick="openFullscreenImage(this)">
+                <p class="desc">Мини-торт на 1-6 человек.</p>
+                <div class="product-controls">
+                    <label>Начинка:
+                        <select class="filling-select">
+                            <option value="Шоколад">Шоколад и вишня</option>
+                            <option value="Красный бархат">Красный бархат</option>
+                            <option value="Бабл гам">Бабл гам</option>
+                        </select>
+                    </label>
+                    <label>Вес:
+                        <select class="weight-select" data-price="1000">
+                            <option value="0.4">400 г (1-2 чел)</option>
+                            <option value="0.7">700 г (2-4 чел)</option>
+                            <option value="1">1000 г (4-6 чел)</option>
+                        </select>
+                    </label>
+                    <button class="add-to-cart" onclick="addToCart('Бенто-торт', this)">В корзину</button>
+                </div>
+            </div>
+
+            <div class="column">
+                <h2>Корпоративный торт</h2>
+                <img src="img/3.jpg" class="pic" alt="Корпоративный" onclick="openFullscreenImage(this)">
+                <p class="desc">Торт с логотипом вашей компании.</p>
+                <div class="product-controls">
+                    <label>Начинка:
+                        <select class="filling-select">
+                            <option value="Карамель">Карамель и орехи</option>
+                            <option value="Три шоколада">Три шоколада</option>
+                            <option value="Медовик">Медовик</option>
+                        </select>
+                    </label>
+                    <label>Вес:
+                        <select class="weight-select" data-price="1800">
+                            <option value="5">5 кг</option>
+                            <option value="10">10 кг</option>
+                            <option value="20">20 кг</option>
+                            <option value="30">30 кг</option>
+                        </select>
+                    </label>
+                    <button class="add-to-cart" onclick="addToCart('Корпоративный торт', this)">В корзину</button>
+                </div>
+            </div>
+
+            <div class="column">
+                <h2>Десерты</h2>
+                <img src="img/9.jpg" class="pic" alt="Десерты" onclick="openFullscreenImage(this)">
+                <div class="product-controls">
+                    <label>Выберите десерт:
+                        <select class="dessert-type" id="dessert-type" onchange="updateDessertFillings()">
+                            <option value="Капкейки">Капкейки</option>
+                            <option value="Трайфлы">Трайфлы</option>
+                            <option value="Меренговый рулет">Меренговый рулет</option>
+                        </select>
+                    </label>
+                    <label>Начинка:
+                        <select class="filling-select" id="dessert-filling"></select>
+                    </label>
+                    <div id="dessert-desc" style="font-size: 12px; color: #666;"></div>
+                    <label>Количество:
+                        <select class="weight-select" id="dessert-amount"></select>
+                    </label>
+                    <button class="add-to-cart" onclick="addDessertToCart(this)">В корзину</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCart()">&times;</span>
+            <h2>Ваша корзина</h2>
+            <div id="cart-items"></div>
+
+            <div class="cart-summary">
+                <p>Сумма товаров: <span id="cart-subtotal">0</span> руб.</p>
+                <p>Скидка: <span id="cart-discount">0</span> руб.</p>
+            </div>
+
+            <div class="cart-total">Итого: <span id="cart-total-price">0</span> руб.</div>
+            <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+        </div>
+    </div>
+
+    <!-- ФОРМА ЗАКАЗА -->
+    <section id="section3">
+        <h2 class="visually-hidden">Оставить заявку</h2>
+        <form class="obratnuj-zvonok" autocomplete="off" method="post" action="email.php">
+            <div class="form-zvonok">
+                <div>
+                    <label>Имя <span>*</span></label>
+                    <input type="text" name="name" required>
+                </div>
+                <div>
+                    <label>Номер телефона <span>*</span></label>
+                    <input type="text" name="phone" required>
+                </div>
+                <div>
+                    <label>Ваш заказ</label>
+                    <textarea name="message" id="order-text" rows="4"></textarea>
+                </div>
+                <div>
+                    <label>Введите текст с картинки <span>*</span></label>
+                    <input type="text" name="capcha" required placeholder="Введите код с картинки">
+                </div>
+                <img src="img/capcha.jpg" class="pic" alt="Капча" style="max-width:200px; margin-bottom:10px;">
+                <input class="bot-send-mail" type="submit" value="Отправить заявку">
+            </div>
+        </form>
+    </section>
+
+    <!-- ПОЛНОЭКРАННОЕ ФОТО -->
+    <div id="fullscreen-container"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:99999; align-items:center; justify-content:center; cursor:zoom-out;"
+        onclick="closeFullscreenImage()">
+        <img id="fullscreen-image" src="" alt="Просмотр" style="max-width:95%; max-height:95%; border-radius:10px;">
+    </div>
+
+    <footer>
+        <div class="social-icons">
+            <a href="https://web.telegram.org/" class="social-icon" target="_blank"><img src="img/tg.png"
+                    alt="Telegram"></a>
+            <a href="https://m.vk.com/" class="social-icon" target="_blank"><img src="img/vk.png" alt="ВКонтакте"></a>
+            <a href="https://www.instagram.com/" class="social-icon" target="_blank"><img src="img/ig.png"
+                    alt="Instagram"></a>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast">🍰 Торт добавлен в корзину!</div>
+</body>
+
+</html>

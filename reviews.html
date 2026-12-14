@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы — Весёлая Толстушка</title>
+    <link type="image/x-icon" href="img/logo.jpg" rel="shortcut icon">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .reviews-wrap {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 16px;
+        }
+
+        .review-form {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+            margin-bottom: 25px;
+        }
+
+        .review-form h2 {
+            color: #8b3a52;
+            margin-bottom: 12px;
+        }
+
+        .review-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .review-form input,
+        .review-form select,
+        .review-form textarea {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-family: inherit;
+        }
+
+        .review-form button {
+            background: #d66b91;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .review-form button:hover {
+            background: #bf527b;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filters select,
+        .filters input {
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .review-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .07);
+            border-left: 6px solid #d66b91;
+        }
+
+        .review-card .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .review-card .name {
+            font-weight: bold;
+            color: #8b3a52;
+        }
+
+        .review-card .stars {
+            color: #f5a623;
+            letter-spacing: 2px;
+        }
+
+        .review-card .order {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 6px;
+            white-space: pre-line;
+        }
+
+        .review-card .text {
+            color: #333;
+        }
+
+        .review-card .date {
+            font-size: 12px;
+            color: #999;
+            margin-top: 6px;
+            text-align: right;
+        }
+
+        .empty {
+            color: #888;
+            font-style: italic;
+        }
+
+        .success-msg {
+            background: #e8f8ec;
+            color: #2e7d32;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 14px;
+            color: #8b3a52;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo"><img src="img/logo.jpg" alt="Логотип"></div>
+        <h1 class="site-title">Кондитерская «Весёлая Толстушка»</h1>
+        <nav aria-label="Основная навигация">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="reviews-wrap">
+        <a href="index.html" class="back-link">← На главную</a>
+
+        <div class="success-msg" id="successMsg">Спасибо! Ваш отзыв опубликован 🎉</div>
+
+        <div class="review-form">
+            <h2>Оставить отзыв</h2>
+            <form id="reviewForm">
+                <label>Ваше имя *</label>
+                <input type="text" id="r-name" required placeholder="Как к вам обращаться">
+
+                <label>Ваш заказ (заполняется автоматически после оформления)</label>
+                <textarea id="r-order" rows="3" placeholder="Например: Торт Медовик 2 кг, Капкейки 3 шт."></textarea>
+
+                <label>Оценка *</label>
+                <select id="r-rating" required>
+                    <option value="5">★★★★★ — Отлично</option>
+                    <option value="4">★★★★ — Хорошо</option>
+                    <option value="3">★★★ — Нормально</option>
+                    <option value="2">★★ — Плохо</option>
+                    <option value="1">★ — Ужасно</option>
+                </select>
+
+                <label>Тип заказа</label>
+                <select id="r-type">
+                    <option value="Торт">Торт</option>
+                    <option value="Свадебный торт">Свадебный торт</option>
+                    <option value="Детский торт">Детский торт</option>
+                    <option value="Бенто-торт">Бенто-торт</option>
+                    <option value="Десерты">Десерты</option>
+                    <option value="Другое">Другое</option>
+                </select>
+
+                <label>Текст отзыва *</label>
+                <textarea id="r-text" rows="4" required placeholder="Поделитесь впечатлениями..."></textarea>
+
+                <button type="submit">Отправить отзыв</button>
+            </form>
+        </div>
+
+        <h2 style="color:#8b3a52; margin-bottom:12px;">Отзывы наших гостей</h2>
+
+        <div class="filters">
+            <label>Оценка:
+                <select id="filterRating">
+                    <option value="all">Все</option>
+                    <option value="5">5 звёзд</option>
+                    <option value="4">4 звезды</option>
+                    <option value="3">3 звезды</option>
+                    <option value="2">2 звезды</option>
+                    <option value="1">1 звезда</option>
+                </select>
+            </label>
+            <label>Тип заказа:
+                <select id="filterType">
+                    <option value="all">Все</option>
+                    <option value="Торт">Торт</option>
+                    <option value="Свадебный торт">Свадебный торт</option>
+                    <option value="Детский торт">Детский торт</option>
+                    <option value="Бенто-торт">Бенто-торт</option>
+                    <option value="Десерты">Десерты</option>
+                    <option value="Другое">Другое</option>
+                </select>
+            </label>
+            <label>Поиск:
+                <input type="text" id="filterSearch" placeholder="Имя или текст...">
+            </label>
+        </div>
+
+        <div id="reviewsList"></div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'vt_reviews';
+
+        function getReviews() {
+            try {return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];}
+            catch (e) {return [];}
+        }
+        function saveReviews(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+        }
+
+        function renderReviews() {
+            const list = getReviews();
+            const ratingFilter = document.getElementById('filterRating').value;
+            const typeFilter = document.getElementById('filterType').value;
+            const search = document.getElementById('filterSearch').value.toLowerCase().trim();
+
+            const filtered = list.filter(r => {
+                if (ratingFilter !== 'all' && String(r.rating) !== ratingFilter) return false;
+                if (typeFilter !== 'all' && r.type !== typeFilter) return false;
+                if (search) {
+                    const hay = (r.name + ' ' + r.text + ' ' + (r.order || '')).toLowerCase();
+                    if (!hay.includes(search)) return false;
+                }
+                return true;
+            });
+
+            const box = document.getElementById('reviewsList');
+            if (!filtered.length) {
+                box.innerHTML = '<p class="empty">Пока нет отзывов с такими фильтрами.</p>';
+                return;
+            }
+
+            box.innerHTML = filtered.sort((a, b) => b.ts - a.ts).map(r => {
+                const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+                const d = new Date(r.ts).toLocaleString('ru-RU');
+                return `
+        <div class="review-card">
+            <div class="head">
+                <span class="name">${escapeHtml(r.name)}</span>
+                <span class="stars">${stars}</span>
+            </div>
+            ${r.order ? `<div class="order"><b>Заказ:</b> ${escapeHtml(r.order).replace(/\n/g, '<br>')}</div>` : ''}
+            <div class="text">${escapeHtml(r.text)}</div>
+            <div class="date">${d} · ${escapeHtml(r.type)}</div>
+        </div>`;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const lastOrder = localStorage.getItem('lastOrder');
+            if (lastOrder) {
+                document.getElementById('r-order').value = lastOrder;
+                const low = lastOrder.toLowerCase();
+                const typeEl = document.getElementById('r-type');
+                if (low.includes('свадебн')) typeEl.value = 'Свадебный торт';
+                else if (low.includes('детск')) typeEl.value = 'Детский торт';
+                else if (low.includes('бенто')) typeEl.value = 'Бенто-торт';
+                else if (low.includes('капкейк') || low.includes('трайфл') || low.includes('рулет')) typeEl.value = 'Десерты';
+            }
+
+            document.getElementById('reviewForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('r-name').value.trim();
+                const order = document.getElementById('r-order').value.trim();
+                const rating = parseInt(document.getElementById('r-rating').value, 10);
+                const type = document.getElementById('r-type').value;
+                const text = document.getElementById('r-text').value.trim();
+                if (!name || !text) return;
+
+                const list = getReviews();
+                list.push({name, order, rating, type, text, ts: Date.now()});
+                saveReviews(list);
+
+                document.getElementById('successMsg').style.display = 'block';
+                setTimeout(() => document.getElementById('successMsg').style.display = 'none', 4000);
+
+                e.target.reset();
+                renderReviews();
+            });
+
+            ['filterRating', 'filterType', 'filterSearch'].forEach(id => {
+                document.getElementById(id).addEventListener('input', renderReviews);
+            });
+
+            if (getReviews().length === 0) {
+                saveReviews([
+                    {
+                        name: "Анна", order: "Торт «Медовик», 2 кг", rating: 5, type: "Торт",
+                        text: "Медовик просто восхитительный! Пропитанный, не приторный. Гости были в восторге.",
+                        ts: Date.now() - 86400000 * 3
+                    },
+                    {
+                        name: "Игорь", order: "Бенто-торт «Красный бархат», 700 г", rating: 5, type: "Бенто-торт",
+                        text: "Заказывали на годовщину. Очень удобно, что маленький. Свежо и вкусно!",
+                        ts: Date.now() - 86400000 * 7
+                    },
+                    {
+                        name: "Марина", order: "Капкейки 6 шт.", rating: 4, type: "Десерты",
+                        text: "Вкусные капкейки, красиво оформлены. Немного ждала доставку, но результат того стоил.",
+                        ts: Date.now() - 86400000 * 12
+                    }
+                ]);
+            }
+
+            renderReviews();
+        });
+    </script>
+</body>
+
+</html>
